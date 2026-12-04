@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   output: 'export',
   images: { unoptimized: true },
   basePath: '/realtor-site',
-  trailingSlash: true, 
+  assetPrefix: '/realtor-site/', 
+  trailingSlash: true,
 };
 
 export default nextConfig;
