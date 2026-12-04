@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   output: 'export',
   images: { unoptimized: true },
-  basePath: '/realtor-site', 
+  basePath: '/realtor-site',
+  trailingSlash: true, 
 };
 
 export default nextConfig;
