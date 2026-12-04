@@ -1,26 +1,118 @@
+/* app/globals.css */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===== DESIGN TOKENS — change these to restyle the whole site ===== */
+@theme {
+  --color-cream: #faf8f5;
+  --color-sand: #f1ebe1;
+  --color-navy: #1b2a41;
+  --color-navy-soft: #2e4057;
+  --color-gold: #c9a96a;
+  --color-gold-dark: #b08f52;
+  --color-ink: #12181f;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+
+  --radius-card: 1rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ===== BASE ===== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 500;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ===== COMPONENT CLASSES ===== */
+@layer components {
+  /* Layout helpers */
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  /* Typography */
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.22em] text-gold;
+  }
+
+  .section-title {
+    @apply font-serif text-3xl leading-[1.1] text-navy sm:text-4xl md:text-5xl;
+  }
+
+  .section-lede {
+    @apply mt-4 max-w-xl text-base leading-relaxed text-navy/60;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  /* Base shape/size — all buttons start from this */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3
+           text-sm font-semibold tracking-wide whitespace-nowrap
+           transition-all duration-200
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+
+  .btn-sm {
+    @apply px-4 py-2 text-xs;
+  }
+
+  /* Solid navy — main action */
+  .btn-primary {
+    @apply bg-navy text-white hover:-translate-y-0.5 hover:bg-navy-soft
+           hover:shadow-lg focus-visible:ring-navy;
+  }
+
+  /* Gold — the "pop" CTA (hero) */
+  .btn-gold {
+    @apply bg-gold text-ink hover:-translate-y-0.5 hover:bg-gold-dark
+           hover:shadow-lg focus-visible:ring-gold;
+  }
+
+  /* Outlined on light backgrounds */
+  .btn-outline {
+    @apply border border-navy/25 text-navy hover:border-navy
+           hover:bg-navy hover:text-white focus-visible:ring-navy;
+  }
+
+  /* Outlined on dark backgrounds */
+  .btn-light {
+    @apply border border-white/40 text-white hover:bg-white
+           hover:text-navy focus-visible:ring-white;
+  }
+
+  /* ---------- CARDS ---------- */
+  .card {
+    @apply overflow-hidden rounded-card bg-white shadow-sm ring-1 ring-black/5
+           transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
+  }
+
+  /* ---------- FORMS ---------- */
+  .field-label {
+    @apply mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-navy/55;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-black/10 bg-white px-4 py-3 text-sm
+           text-ink placeholder:text-black/35 transition-colors
+           focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15;
+  }
 }
