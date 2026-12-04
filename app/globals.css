@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ===== DESIGN TOKENS ===== */
-@theme {
+@theme inline {
   --color-cream: #faf8f5;
   --color-sand: #f1ebe1;
   --color-navy: #1b2a41;
